@@ -1,0 +1,29 @@
+{
+  "name": "Branch Logic Sheet",
+  "short_name": "Branch Logic",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4fbf4",
+  "theme_color": "#5fa66f",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./image/icon64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./image/icon256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./image/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

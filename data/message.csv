@@ -1,0 +1,48 @@
+key,name_L1,name_L2,name_L3
+app_title,Edagaki,枝描,枝描
+app_title_suffix_pc,for PC,for PC,for PC
+app_title_suffix_sp,for SP,for SP,for SP
+browser_title_pc,Branch Logic Sheet for PC,分岐ロジック設計シート for PC,分岐邏輯設計表 for PC
+browser_title_sp,Branch Logic Sheet for SP,分岐ロジック設計シート for SP,分岐邏輯設計表 for SP
+button_add_branch,+ Branch,＋分岐,＋分岐
+button_add_branch_down,+ Branch ↓,＋分岐 ↓,＋分岐 ↓
+button_back,Back,戻る,返回
+button_cancel_return,Cancel,キャンセル,取消
+button_close,Close,閉じる,關閉
+button_color,Color,色,色
+button_confirm_link,Confirm link,リンク先決定,決定連結目標
+button_delete,Delete,削除,刪除
+button_edit_node,Edit node,ノード編集,編輯節點
+button_link,Link,リンク,連結
+button_load,Load,読込,載入
+button_next,Next,次,下一步
+button_next_arrow,Next →,次→,下一步 →
+button_return,Link,リンク,連結
+button_save,Save JSON,JSON保存,儲存 JSON
+button_terminal,Terminal,終端,終端
+confirm_delete_node,"Delete ""{name}""?","「{name}」を削除しますか？","要刪除「{name}」嗎？"
+confirm_delete_link,Delete the link?,リンクを削除しますか？,要刪除連結嗎？
+drop_hint,Drag image here,ここにドロップしてください,將圖片拖曳到此處
+error_json_invalid,Invalid JSON format.,JSON形式が不正です。,JSON 格式不正確。
+error_json_read_failed,Failed to read the JSON file.,JSONファイルの読込に失敗しました。,讀取 JSON 檔案失敗。
+hint_branch_add,Create the next node first to add a branch.,分岐を追加するには先に次のノードを作成してください。,要新增分支請先建立下一個節點。
+hint_enter_add,Press Enter to create the next node.,Enterで次のノードを作成します。,按 Enter 建立下一個節點。
+hint_return_add,Use Link only on terminal nodes.,リンクは終端ノードでのみ使用できます。,連結只能用於終端節點。
+hint_zoom,Use the mouse wheel to zoom.,マウスホイールで拡大縮小できます。,可用滑鼠滾輪縮放。
+language_label,Language,言語,語言
+logo_alt,RQ Inn homepage,RQ Inn ホームページ,RQ Inn 首頁
+node_input_aria,{label} input,{label}入力,{label}輸入
+node_input_title,Enter: next node / Shift+Enter: new line,Enter: 次ノード / Shift+Enter: 改行,Enter: 下一節點 / Shift+Enter: 換行
+node_label_root,Issue,起点,起點
+node_label_step,Step {depth},手順{depth},步驟 {depth}
+node_list_title,Node list,ノード表,節點表
+link_target_label,Link target,リンク先,連結目標
+return_label_placeholder,Return to {target},{target}へ戻る,返回 {target}
+return_pick_click,Click the destination node.,戻り先ノードをクリックしてください。,請點擊返回目標節點。
+status_return,↩ {label},↩ {label},↩ {label}
+toolbar_label,Node list,ノード表,節點表
+usage_hint_close,Close hint,ヒントを閉じる,關閉提示
+usage_hint_close_note,Close,閉じる,關閉
+usage_hint_label,Usage hints,操作ヒント,操作提示
+usage_hint_title,Edit node,ノード編集,編輯節點
+workspace_label,Map,Map,Map
