@@ -322,10 +322,32 @@ body[data-device="pc"] .pc-shell {
   box-shadow: 0 0 0 4px rgba(95, 166, 111, 0.18), 0 14px 32px rgba(96, 76, 60, 0.12);
 }
 
+.why-node-card[data-return-candidate="true"] .why-node,
+.why-node-card[data-return-candidate="true"] .why-node-content,
+.why-node-card[data-return-candidate="true"] .why-node-label,
+.why-node-card[data-return-candidate="true"] .node-end-status {
+  pointer-events: none;
+}
+
+.why-node-card[data-return-mode="true"] .node-action-button,
+.why-node-card[data-return-mode="true"] .node-delete-button,
+.why-node-card[data-return-mode="true"] .node-color-swatch {
+  pointer-events: none;
+}
+
 .node-action-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.node-primary-action-row {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.node-primary-action-row .node-action-button:not(.node-color-button) {
+  flex: 0 0 auto;
 }
 
 .node-action-button,
@@ -335,6 +357,7 @@ body[data-device="pc"] .pc-shell {
   background: #ffffff;
   color: #2f5e3c;
   padding: 0.35rem 0.8rem;
+  white-space: nowrap;
 }
 
 .node-delete-button {
@@ -354,6 +377,9 @@ body[data-device="pc"] .pc-shell {
 }
 
 .node-color-button {
+  flex: 0 0 auto;
+  min-width: 48px;
+  margin-left: auto;
   background: var(--button-color, #4e7dd8);
   color: #ffffff;
   border-color: rgba(44, 47, 51, 0.2);

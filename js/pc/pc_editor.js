@@ -68,6 +68,8 @@ export class PcEditor {
     this.handleInput = this.handleInput.bind(this);
     this.handleBlur = this.handleBlur.bind(this);
     this.handleFocus = this.handleFocus.bind(this);
+    this.handleCompositionStart = this.handleCompositionStart.bind(this);
+    this.handleCompositionEnd = this.handleCompositionEnd.bind(this);
     this.handleDeleteClick = this.handleDeleteClick.bind(this);
     this.handleFinalizeClick = this.handleFinalizeClick.bind(this);
     this.handleNextClick = this.handleNextClick.bind(this);
@@ -203,6 +205,9 @@ export class PcEditor {
       card.className = "why-node-card";
       card.dataset.type = node.type;
       card.dataset.nodeId = node.id;
+      if (openReturnPickerNodeId) {
+        card.dataset.returnMode = "true";
+      }
       if (openReturnPickerNodeId && openReturnPickerNodeId !== node.id) {
         card.dataset.returnCandidate = "true";
       }
@@ -227,20 +232,33 @@ export class PcEditor {
       textarea.style.height = `${Math.max(node.height ?? 118, 118)}px`;
       textarea.setAttribute("aria-label", this.localization.t("node_input_aria", { label: labelText }));
       textarea.setAttribute("title", this.localization.t("node_input_title"));
+      if (openReturnPickerNodeId && openReturnPickerNodeId !== node.id) {
+        textarea.readOnly = true;
+        textarea.tabIndex = -1;
+      }
       textarea.addEventListener("keydown", this.handleKeyDown);
       textarea.addEventListener("input", this.handleInput);
       textarea.addEventListener("blur", this.handleBlur);
       textarea.addEventListener("focus", this.handleFocus);
+      textarea.addEventListener("compositionstart", this.handleCompositionStart);
+      textarea.addEventListener("compositionend", this.handleCompositionEnd);
       contentArea.appendChild(textarea);
       card.appendChild(contentArea);
 
       const primaryActionRow = document.createElement("div");
-      primaryActionRow.className = "node-action-row";
+      primaryActionRow.className = "node-action-row node-primary-action-row";
       primaryActionRow.appendChild(
         createButton("node-action-button", this.localization.t("button_next_arrow"), node.id, this.handleNextClick, { disabled: !canCreateNext })
       );
       primaryActionRow.appendChild(
         createButton("node-action-button", this.localization.t("button_add_branch_down"), node.id, this.handleBranchButtonClick, { disabled: !canCreateBranch })
+      );
+      primaryActionRow.appendChild(
+        (() => {
+          const button = createButton("node-action-button node-color-button", this.localization.t("button_color"), node.id, this.handleColorPaletteToggleClick);
+          button.style.setProperty("--button-color", COLOR_SWATCHES[node.color] || COLOR_SWATCHES.blue);
+          return button;
+        })()
       );
       card.appendChild(primaryActionRow);
 
@@ -258,13 +276,6 @@ export class PcEditor {
         );
         terminalActionRow.appendChild(
           createButton(returnButtonClass, this.localization.t("button_link"), node.id, this.handleReturnToggleClick, { disabled: !canToggleReturn })
-        );
-        terminalActionRow.appendChild(
-          (() => {
-            const button = createButton("node-action-button node-color-button", this.localization.t("button_color"), node.id, this.handleColorPaletteToggleClick);
-            button.style.setProperty("--button-color", COLOR_SWATCHES[node.color] || COLOR_SWATCHES.blue);
-            return button;
-          })()
         );
         terminalActionRow.appendChild(
           createButton("node-delete-button", this.localization.t("button_delete"), node.id, this.handleDeleteClick)
@@ -365,7 +376,7 @@ export class PcEditor {
     this.treeModel.updateNodeText(nodeId, textarea.value);
     this.autosizeTextarea(textarea);
     const layoutChanged = this.syncMeasuredHeight(textarea);
-    if (layoutChanged) {
+    if (layoutChanged && textarea.dataset.isComposing !== "true" && !event.isComposing) {
       this.onNodeLayoutChange?.({
         nodeId,
         selectionStart: textarea.selectionStart,
@@ -380,6 +391,26 @@ export class PcEditor {
 
   handleFocus(event) {
     void event;
+  }
+
+  handleCompositionStart(event) {
+    event.currentTarget.dataset.isComposing = "true";
+  }
+
+  handleCompositionEnd(event) {
+    const textarea = event.currentTarget;
+    const nodeId = textarea.dataset.nodeId;
+    textarea.dataset.isComposing = "false";
+    this.treeModel.updateNodeText(nodeId, textarea.value);
+    this.autosizeTextarea(textarea);
+    const layoutChanged = this.syncMeasuredHeight(textarea);
+    if (layoutChanged) {
+      this.onNodeLayoutChange?.({
+        nodeId,
+        selectionStart: textarea.selectionStart,
+        selectionEnd: textarea.selectionEnd
+      });
+    }
   }
 
   handleKeyDown(event) {
@@ -403,12 +434,15 @@ export class PcEditor {
     if (!this.onReturnTargetPick) {
       return;
     }
-    if (event.target.closest("button")) {
-      return;
-    }
     const card = event.currentTarget;
     if (card.dataset.returnCandidate === "true" && this.openReturnPickerNodeId) {
+      event.preventDefault();
+      event.stopPropagation();
       this.onReturnTargetPick(this.openReturnPickerNodeId, card.dataset.nodeId);
+      return;
+    }
+    if (event.target.closest("button")) {
+      return;
     }
   }
 

@@ -38,7 +38,7 @@ node_label_step,Step {depth},手順{depth},步驟 {depth}
 node_list_title,Node list,ノード表,節點表
 link_target_label,Link target,リンク先,連結目標
 return_label_placeholder,Return to {target},{target}へ戻る,返回 {target}
-return_pick_click,Click the destination node.,戻り先ノードをクリックしてください。,請點擊返回目標節點。
+return_pick_click,Click the destination node.,リンク先ノードをクリックしてください。,請點擊連結目標節點。
 status_return,↩ {label},↩ {label},↩ {label}
 toolbar_label,Node list,ノード表,節點表
 usage_hint_close,Close hint,ヒントを閉じる,關閉提示

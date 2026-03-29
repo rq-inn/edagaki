@@ -76,6 +76,10 @@ export class PcInteraction {
       return;
     }
 
+    if (this.openReturnPickerNodeId) {
+      return;
+    }
+
     if (this.blurRenderHandle) {
       window.clearTimeout(this.blurRenderHandle);
     }
@@ -83,7 +87,7 @@ export class PcInteraction {
     this.blurRenderHandle = window.setTimeout(() => {
       this.blurRenderHandle = null;
       const activeElement = document.activeElement;
-      if (activeElement?.closest?.(".why-node, .node-action-button, .node-delete-button, .node-return-panel, .node-color-palette")) {
+      if (activeElement?.closest?.(".why-node, .node-action-button, .node-delete-button, .node-return-panel, .node-color-palette, .node-color-swatch")) {
         return;
       }
       this.render(nodeId);
