@@ -1,8 +1,11 @@
-const CACHE_NAME = "branch-logic-sheet-v30";
+const CACHE_NAME = "edagaki-tree-diagram-sheet-v31";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./image/icon64.png",
+  "./image/icon256.png",
+  "./image/icon512.png",
   "./data/language.csv",
   "./data/message.csv",
   "./css/common.css",
